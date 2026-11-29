@@ -6,6 +6,7 @@ import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
+import InterestsPage from '@/pages/interests/InterestsPage';
 import {
   Link,
   Route,
@@ -45,8 +46,6 @@ const copy = {
     educationTitle: 'Learning in progress',
     educationText: 'I study Information Systems at KBTU. My coursework includes databases, web development, DevOps, IT infrastructure and networks, 3D modeling, OOP, and algorithms and data structures.',
     scoreLabel: 'UNT score',
-    interestsTitle: 'Interests, beyond coursework',
-    interestsText: 'Sports, playing guitar, and exploring 3D modeling are part of what I enjoy outside my studies.',
     plansTitle: 'What comes next',
     plansText: 'Finish university, complete an internship, and find a good job. One step at a time.',
     contactTitle: 'Open to a conversation',
@@ -56,14 +55,13 @@ const copy = {
     home: 'Back to home',
     homeNav: 'Home', about: 'About', education: 'Education', coursesNav: 'Courses', projects: 'Projects', interestsNav: 'Interests', future: 'Future plans', contact: 'Contact',
     pageNames: {
-      about: 'About', education: 'Education', courses: 'Courses', projects: 'Projects', interests: 'Interests', future: 'Future plans', contact: 'Contact',
+      about: 'About', education: 'Education', courses: 'Courses', projects: 'Projects', future: 'Future plans', contact: 'Contact',
     },
     pageDescriptions: {
       about: 'A little more about the person behind these projects.',
       education: 'My studies and learning at KBTU.',
       courses: 'The subjects I’m studying in Information Systems.',
       projects: 'Small, practical ideas I’ve put into practice.',
-      interests: 'The things I enjoy beyond my coursework.',
       future: 'The direction I’m working toward.',
       contact: 'A simple way to get in touch.',
     },
@@ -96,8 +94,6 @@ const copy = {
     educationTitle: 'Учёба продолжается',
     educationText: 'Я изучаю информационные системы в КБТУ. В программу входят базы данных, веб-разработка, DevOps, ИТ-инфраструктура и компьютерные сети, 3D-моделирование, ООП, алгоритмы и структуры данных.',
     scoreLabel: 'Балл ЕНТ',
-    interestsTitle: 'Интересы вне учёбы',
-    interestsText: 'В свободное время мне нравятся спорт, игра на гитаре и изучение 3D-моделирования.',
     plansTitle: 'Что дальше',
     plansText: 'Закончить университет, пройти стажировку и найти хорошую работу. Шаг за шагом.',
     contactTitle: 'Буду рад пообщаться',
@@ -107,14 +103,13 @@ const copy = {
     home: 'На главную',
     homeNav: 'Главная', about: 'Обо мне', education: 'Образование', coursesNav: 'Курсы', projects: 'Проекты', interestsNav: 'Интересы', future: 'Планы', contact: 'Контакты',
     pageNames: {
-      about: 'Обо мне', education: 'Образование', courses: 'Курсы', projects: 'Проекты', interests: 'Интересы', future: 'Планы', contact: 'Контакты',
+      about: 'Обо мне', education: 'Образование', courses: 'Курсы', projects: 'Проекты', future: 'Планы', contact: 'Контакты',
     },
     pageDescriptions: {
       about: 'Немного о человеке, который стоит за этими проектами.',
       education: 'Моя учёба и обучение в КБТУ.',
       courses: 'Предметы, которые я изучаю на направлении информационных систем.',
       projects: 'Небольшие практические идеи, которые я воплотил.',
-      interests: 'То, чем мне нравится заниматься помимо учёбы.',
       future: 'Направление, к которому я стремлюсь.',
       contact: 'Простой способ связаться со мной.',
     },
@@ -147,8 +142,6 @@ const copy = {
     educationTitle: 'Оқу жалғасуда',
     educationText: 'ҚБТУ-да Ақпараттық жүйелерді оқимын. Оқу пәндеріне деректер қоры, веб-әзірлеу, DevOps, IT инфрақұрылымы мен компьютерлік желілер, 3D модельдеу, ОББ, алгоритмдер және деректер құрылымы кіреді.',
     scoreLabel: 'ҰБТ ұпайы',
-    interestsTitle: 'Оқудан тыс қызығушылықтар',
-    interestsText: 'Бос уақытымда спортпен айналысқанды, гитара ойнағанды және 3D модельдеуді ұнатамын.',
     plansTitle: 'Алдағы мақсаттар',
     plansText: 'Университетті аяқтау, тағылымдамадан өту және жақсы жұмыс табу. Біртіндеп.',
     contactTitle: 'Сөйлесуге ашықпын',
@@ -158,14 +151,13 @@ const copy = {
     home: 'Басты бетке',
     homeNav: 'Басты бет', about: 'Мен туралы', education: 'Білім', coursesNav: 'Пәндер', projects: 'Жобалар', interestsNav: 'Қызығушылықтар', future: 'Жоспарлар', contact: 'Байланыс',
     pageNames: {
-      about: 'Мен туралы', education: 'Білім', courses: 'Пәндер', projects: 'Жобалар', interests: 'Қызығушылықтар', future: 'Жоспарлар', contact: 'Байланыс',
+      about: 'Мен туралы', education: 'Білім', courses: 'Пәндер', projects: 'Жобалар', future: 'Жоспарлар', contact: 'Байланыс',
     },
     pageDescriptions: {
       about: 'Осы жобалардың авторы туралы қысқаша.',
       education: 'ҚБТУ-дағы оқуым мен білім алуым.',
       courses: 'Ақпараттық жүйелер мамандығында оқитын пәндерім.',
       projects: 'Іске асырған шағын практикалық идеяларым.',
-      interests: 'Оқудан тыс айналысқанды ұнататын істерім.',
       future: 'Алға қойған мақсаттарым.',
       contact: 'Менімен байланысудың қарапайым жолы.',
     },
@@ -261,7 +253,7 @@ function Home({ text }: { text: Copy }) {
   );
 }
 
-type LocalPage = 'about' | 'education' | 'courses' | 'projects' | 'interests' | 'future' | 'contact';
+type LocalPage = 'about' | 'education' | 'courses' | 'projects' | 'future' | 'contact';
 type CourseEntry = { title: string; description: string };
 type CourseCopy = { instructor: string; courses: CourseEntry[] };
 const courseCopy: Record<Language, CourseCopy> = {
@@ -382,7 +374,6 @@ function PlaceholderPage({ page, text }: { page: LocalPage; text: Copy }) {
   if (page === 'education') body = text.educationText;
   if (page === 'courses') body = text.courses.join(' · ');
   if (page === 'projects') body = `${text.spyName} — ${text.spyText} ${text.scheduleName} — ${text.scheduleText}`;
-  if (page === 'interests') body = text.interestsText;
   if (page === 'future') body = text.plansText;
   if (page === 'contact') body = `${text.contactText} vladlzk26@gmail.com`;
   return (
@@ -429,7 +420,7 @@ function Router({ language, setLanguage }: { language: Language; setLanguage: (v
             <Route path="/education" component={() => <PlaceholderPage page="education" text={text} />} />
             <Route path="/courses" component={() => <CoursesPage text={text} language={language} />} />
             <Route path="/projects" component={() => <PlaceholderPage page="projects" text={text} />} />
-            <Route path="/interests" component={() => <PlaceholderPage page="interests" text={text} />} />
+            <Route path="/interests" component={() => <InterestsPage language={language} role={text.role} sidebar={<Navigation text={text} />} />} />
             <Route path="/future-plans" component={() => <PlaceholderPage page="future" text={text} />} />
             <Route path="/contact" component={() => <PlaceholderPage page="contact" text={text} />} />
             <Route component={NotFound} />
