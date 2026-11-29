@@ -192,7 +192,6 @@
 .placeholder-copy { color: #c2c0b9; max-width: 550px; line-height: 1.8; font-size: 16px; }
 .back-home { display: inline-flex; align-items: center; gap: 9px; color: #e7bd74; text-decoration: none; margin-top: 29px; font-size: 13px; }
 .back-home:hover { text-decoration: underline; text-underline-offset: 4px; }
-.site-footer { border-top: 1px solid rgba(239,235,221,.12); padding: 19px 0 28px; display: flex; justify-content: space-between; color: #898b87; font: 10px var(--app-font-mono); letter-spacing: .06em; }
 .mobile-nav-label { display: none; }
 @keyframes rise-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
@@ -217,5 +216,4 @@
   .hero-title { font-size: clamp(3rem, 15vw, 4.5rem); }
   .home-layout, .page-layout { padding-top: 56px; }
   .home-details { grid-template-columns: 1fr; gap: 23px; padding-bottom: 45px; }
-  .site-footer { gap: 10px; flex-direction: column; }
 }

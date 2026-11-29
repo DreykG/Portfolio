@@ -52,7 +52,6 @@ const copy = {
     email: 'Email Vladislav',
     placeholder: 'This page is a starting point. More detail will be added as this portfolio grows.',
     home: 'Back to home',
-    footer: 'Vladislav Lizko · Personal portfolio',
     homeNav: 'Home', about: 'About', education: 'Education', coursesNav: 'Courses', projects: 'Projects', interestsNav: 'Interests', future: 'Future plans', contact: 'Contact',
     pageNames: {
       about: 'About', education: 'Education', courses: 'Courses', projects: 'Projects', interests: 'Interests', future: 'Future plans', contact: 'Contact',
@@ -103,7 +102,6 @@ const copy = {
     email: 'Написать Владиславу',
     placeholder: 'Эта страница — начало. По мере развития портфолио здесь появится больше информации.',
     home: 'На главную',
-    footer: 'Владислав Лизко · Личное портфолио',
     homeNav: 'Главная', about: 'Обо мне', education: 'Образование', coursesNav: 'Курсы', projects: 'Проекты', interestsNav: 'Интересы', future: 'Планы', contact: 'Контакты',
     pageNames: {
       about: 'Обо мне', education: 'Образование', courses: 'Курсы', projects: 'Проекты', interests: 'Интересы', future: 'Планы', contact: 'Контакты',
@@ -154,7 +152,6 @@ const copy = {
     email: 'Владиславқа хат жазу',
     placeholder: 'Бұл бет — бастамасы. Портфолио дамыған сайын мұнда толығырақ ақпарат қосылады.',
     home: 'Басты бетке',
-    footer: 'Владислав Лизко · Жеке портфолио',
     homeNav: 'Басты бет', about: 'Мен туралы', education: 'Білім', coursesNav: 'Пәндер', projects: 'Жобалар', interestsNav: 'Қызығушылықтар', future: 'Жоспарлар', contact: 'Байланыс',
     pageNames: {
       about: 'Мен туралы', education: 'Білім', courses: 'Пәндер', projects: 'Жобалар', interests: 'Қызығушылықтар', future: 'Жоспарлар', contact: 'Байланыс',
@@ -233,15 +230,6 @@ function Topbar({ language, setLanguage, text }: { language: Language; setLangua
         </span>
       </label>
     </header>
-  );
-}
-
-function Footer({ text }: { text: Copy }) {
-  return (
-    <footer className="site-footer">
-      <span>{text.footer}</span>
-      <span>{text.role}</span>
-    </footer>
   );
 }
 
@@ -364,7 +352,6 @@ function Router({ language, setLanguage }: { language: Language; setLanguage: (v
             <Route component={NotFound} />
           </Switch>
         </RoutedErrorBoundary>
-        <Footer text={text} />
       </div>
     </div>
   );
