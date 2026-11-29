@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ArrowDownRight, ArrowLeft, ArrowUpRight } from 'lucide-react';
+import avatarPlaceholder from '@/assets/avatar-placeholder.svg';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -27,6 +28,7 @@ const copy = {
     intro2: 'This is a growing collection of what I study, build, and hope to explore next.',
     projectsCta: 'See selected projects',
     contactCta: 'Get in touch',
+    avatarAlt: 'Avatar placeholder — replace with your portrait',
     index: 'A student portfolio / 01',
     currently: 'Currently',
     studying: 'Studying Information Systems at KBTU',
@@ -77,6 +79,7 @@ const copy = {
     intro2: 'Здесь собраны мои занятия, проекты и планы на будущее.',
     projectsCta: 'Мои проекты',
     contactCta: 'Связаться',
+    avatarAlt: 'Временная заглушка — замените своим фото',
     index: 'Портфолио студента / 01',
     currently: 'Сейчас',
     studying: 'Изучаю информационные системы в КБТУ',
@@ -127,6 +130,7 @@ const copy = {
     intro2: 'Бұл — оқып жүргенім, жасағаным және алдағы зерттегім келетін дүниелер туралы портфолио.',
     projectsCta: 'Жобаларымды көру',
     contactCta: 'Хабарласу',
+    avatarAlt: 'Уақытша аватар суреті — өз фотосуретіңізбен алмастырыңыз',
     index: 'Студент портфолиосы / 01',
     currently: 'Қазір',
     studying: 'ҚБТУ-да Ақпараттық жүйелерді оқимын',
@@ -237,11 +241,10 @@ function Home({ text }: { text: Copy }) {
   return (
     <main>
       <div className="home-layout">
-        <section className="intro-copy" aria-labelledby="home-title">
+        <section className="intro-copy home-intro" aria-label={text.name}>
+          <h1 className="sr-only">{text.name}</h1>
           <div className="eyebrow">{text.role}</div>
-          <h1 className="hero-title" id="home-title">
-            {text.titleA}<br />{text.titleB}<br /><span>{text.titleC}</span>
-          </h1>
+          <img className="avatar-placeholder" src={avatarPlaceholder} alt={text.avatarAlt} data-testid="img-avatar-placeholder" />
           <p className="hero-lead"><strong>{text.intro}</strong> {text.intro2}</p>
           <div className="hero-actions">
             <Link href="/projects" className="action-link action-primary" data-testid="link-home-projects">
@@ -251,47 +254,127 @@ function Home({ text }: { text: Copy }) {
               {text.contactCta}<ArrowUpRight size={15} aria-hidden="true" />
             </a>
           </div>
-          <div className="hero-index">{text.index}</div>
         </section>
         <Navigation text={text} />
       </div>
-
-      <section className="home-details" aria-label={text.currently}>
-        <div className="detail-block">
-          <div className="detail-label">{text.currently}</div>
-          <div className="detail-value">{text.studying}<br />{text.scoreLabel}: 117</div>
-        </div>
-        <div className="detail-block">
-          <div className="detail-label">{text.learning}</div>
-          <div className="tag-list">
-            {text.courses.map((course) => <span className="tag" key={course}>{course}</span>)}
-          </div>
-        </div>
-        <div className="detail-block">
-          <div className="detail-label">{text.outside}</div>
-          <div className="detail-value">{text.interests}</div>
-        </div>
-      </section>
-
-      <section className="home-details" aria-labelledby="featured-projects" style={{ paddingTop: 0 }}>
-        <div className="detail-block">
-          <div className="detail-label" id="featured-projects">{text.projectTitle}</div>
-          <div className="detail-value">{text.projectIntro}</div>
-        </div>
-        <div className="detail-block">
-          <div className="detail-label">{text.spyName}</div>
-          <div className="detail-value">{text.spyText}</div>
-        </div>
-        <div className="detail-block">
-          <div className="detail-label">{text.scheduleName}</div>
-          <div className="detail-value">{text.scheduleText}</div>
-        </div>
-      </section>
     </main>
   );
 }
 
 type LocalPage = 'about' | 'education' | 'courses' | 'projects' | 'interests' | 'future' | 'contact';
+type CourseEntry = { title: string; description: string };
+type CourseCopy = { instructor: string; courses: CourseEntry[] };
+const courseCopy: Record<Language, CourseCopy> = {
+  en: {
+    instructor: 'Instructor: Oleg Olegovich',
+    courses: [
+      { title: 'DevOps', description: 'Practices that connect software development with IT operations.' },
+      { title: 'Web Development', description: 'Designing and building applications that run on the web.' },
+      { title: 'Databases', description: 'Organizing, querying, and maintaining structured information.' },
+      { title: '3D Modeling', description: 'Creating digital objects with volume, form, and detail.' },
+      { title: 'IT Infrastructure and Computer Networks', description: 'The systems and connections that let computers and services communicate.' },
+      { title: 'OOP', description: 'A programming approach built around objects, classes, and reusable behavior.' },
+      { title: 'Algorithms and Data Structures', description: 'Ways to solve problems and organize data for efficient use.' },
+    ],
+  },
+  ru: {
+    instructor: 'Преподаватель: Олег Олегович',
+    courses: [
+      { title: 'DevOps', description: 'Практики, объединяющие разработку программного обеспечения и его эксплуатацию.' },
+      { title: 'Веб-разработка', description: 'Проектирование и создание приложений для работы в интернете.' },
+      { title: 'Базы данных', description: 'Организация, обработка запросов и сопровождение структурированных данных.' },
+      { title: '3D-моделирование', description: 'Создание цифровых объектов с объёмом, формой и деталями.' },
+      { title: 'ИТ-инфраструктура и компьютерные сети', description: 'Системы и соединения, которые позволяют компьютерам и сервисам обмениваться данными.' },
+      { title: 'ООП', description: 'Подход к программированию на основе объектов, классов и повторно используемого поведения.' },
+      { title: 'Алгоритмы и структуры данных', description: 'Способы решать задачи и организовывать данные для эффективной работы.' },
+    ],
+  },
+  kk: {
+    instructor: 'Оқытушы: Олег Олегович',
+    courses: [
+      { title: 'DevOps', description: 'Бағдарламалық жасақтаманы әзірлеу мен пайдалануды байланыстыратын тәжірибелер.' },
+      { title: 'Веб-әзірлеу', description: 'Интернетте жұмыс істейтін қолданбаларды жобалау және жасау.' },
+      { title: 'Деректер қоры', description: 'Құрылымдалған ақпаратты ұйымдастыру, сұрау және басқару.' },
+      { title: '3D модельдеу', description: 'Көлемі, пішіні және бөлшектері бар цифрлық нысандарды жасау.' },
+      { title: 'IT инфрақұрылымы және компьютерлік желілер', description: 'Компьютерлер мен сервистердің байланысуына мүмкіндік беретін жүйелер мен желілер.' },
+      { title: 'ОББ', description: 'Нысандарға, кластарға және қайта пайдаланылатын әрекеттерге негізделген бағдарламалау тәсілі.' },
+      { title: 'Алгоритмдер және деректер құрылымы', description: 'Мәселелерді шешу және деректерді тиімді ұйымдастыру тәсілдері.' },
+    ],
+  },
+};
+
+const courseArtColors = [
+  ['#40d2e5', '#6476bd'], ['#60d3cd', '#5968a6'], ['#73c9df', '#786ac0'],
+  ['#75d4dc', '#8674be'], ['#4fc6d4', '#5969a2'], ['#7ccfbd', '#6472bd'], ['#48c7da', '#9375b9'],
+];
+
+function CourseArt({ index }: { index: number }) {
+  const [first, second] = courseArtColors[index];
+  return (
+    <svg className="course-art" viewBox="0 0 120 170" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id={`course-grad-${index}`} x1="0" y1="0" x2="1" y2="1">
+          <stop stopColor={first} stopOpacity=".76" /><stop offset="1" stopColor={second} stopOpacity=".34" />
+        </linearGradient>
+        <pattern id={`course-grid-${index}`} width="14" height="14" patternUnits="userSpaceOnUse">
+          <path d="M14 0H0v14" fill="none" stroke="#d9f8fb" strokeOpacity=".14" strokeWidth=".7" />
+        </pattern>
+      </defs>
+      <rect width="120" height="170" fill="#151a30" />
+      <rect width="120" height="170" fill={`url(#course-grad-${index})`} />
+      <rect width="120" height="170" fill={`url(#course-grid-${index})`} />
+      {index % 4 === 0 ? <g fill="none" stroke="#dcfbff" strokeOpacity=".82" strokeWidth="2">
+        <path d="M23 44h30v24H23zM67 44h30v24H67zM45 102h30V78H45zM38 68l16 10m13 0L83 68M60 102v19" />
+        <circle cx="60" cy="131" r="5" fill="#dcfbff" />
+      </g> : index % 4 === 1 ? <g fill="none" stroke="#e0fbff" strokeOpacity=".82" strokeWidth="2">
+        <path d="M24 45h72v14H24zM24 77h72v14H24zM24 109h72v14H24z" />
+        <circle cx="35" cy="52" r="2" fill="#e0fbff"/><circle cx="35" cy="84" r="2" fill="#e0fbff"/><circle cx="35" cy="116" r="2" fill="#e0fbff"/>
+        <path d="M50 52h34M50 84h26M50 116h37" />
+      </g> : index % 4 === 2 ? <g fill="none" stroke="#e0fbff" strokeOpacity=".86" strokeWidth="2">
+        <path d="M30 39h60v92H30zM39 51h42M39 63h42M39 75h24M39 102h42M39 114h30" />
+        <path d="M76 76h9v14h-9z" fill="#e0fbff" fillOpacity=".26" />
+      </g> : <g fill="none" stroke="#e0fbff" strokeOpacity=".85" strokeWidth="2">
+        <path d="M60 39 91 57v36l-31 18-31-18V57zM60 39v36m31-18L60 75 29 57m31 18v36m0-36 31 18" />
+        <circle cx="60" cy="75" r="5" fill="#e0fbff"/>
+      </g>}
+      <circle cx="99" cy="25" r="3" fill="#fff" fillOpacity=".7" />
+    </svg>
+  );
+}
+
+function CoursesPage({ text, language }: { text: Copy; language: Language }) {
+  const localized = courseCopy[language];
+  return (
+    <main className="page-layout">
+      <section className="courses-page" aria-labelledby="page-title">
+        <div className="eyebrow">{text.role}</div>
+        <h1 className="placeholder-title" id="page-title">{text.pageNames.courses}</h1>
+        <p className="placeholder-copy">{text.pageDescriptions.courses}</p>
+        <div className="course-timeline" aria-label={text.pageNames.courses}>
+          {localized.courses.map((course, index) => (
+            <article className="course-row" key={course.title}>
+              <span className="course-node" aria-hidden="true" />
+              <div className="course-card" data-testid={`card-course-${index + 1}`}>
+                <CourseArt index={index} />
+                <div className="course-card-copy">
+                  <div className="course-number">{String(index + 1).padStart(2, '0')}</div>
+                  <h2>{course.title}</h2>
+                  <p className="course-instructor">{localized.instructor}</p>
+                  <p className="course-description">{course.description}</p>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+        <Link href="/" className="back-home course-back" data-testid="link-back-home">
+          <ArrowLeft size={15} aria-hidden="true" />{text.home}
+        </Link>
+      </section>
+      <Navigation text={text} />
+    </main>
+  );
+}
+
 function PlaceholderPage({ page, text }: { page: LocalPage; text: Copy }) {
   const pageKey = page === 'future' ? 'future' : page;
   let body: string = text.pageDescriptions[pageKey];
@@ -344,7 +427,7 @@ function Router({ language, setLanguage }: { language: Language; setLanguage: (v
             <Route path="/" component={() => <Home text={text} />} />
             <Route path="/about" component={() => <PlaceholderPage page="about" text={text} />} />
             <Route path="/education" component={() => <PlaceholderPage page="education" text={text} />} />
-            <Route path="/courses" component={() => <PlaceholderPage page="courses" text={text} />} />
+            <Route path="/courses" component={() => <CoursesPage text={text} language={language} />} />
             <Route path="/projects" component={() => <PlaceholderPage page="projects" text={text} />} />
             <Route path="/interests" component={() => <PlaceholderPage page="interests" text={text} />} />
             <Route path="/future-plans" component={() => <PlaceholderPage page="future" text={text} />} />
