@@ -9,13 +9,37 @@ export type Course = {
   image?: string;
 };
 
+const imageFiles = import.meta.glob("./images/*", {
+  eager: true,
+  query: "?url",
+  import: "default",
+}) as Record<string, string>;
+
+const courseImageNames = [
+  "devops.png",
+  "webdev.png",
+  "3d.png",
+  "networks.png",
+  "bd.png",
+  "soft.png",
+  "cyber.png",
+  "oop.png",
+  "bis.png",
+  "algos.png",
+];
+
+const withImages = (list: Course[]): Course[] =>
+  list.map((course, i) => ({
+    ...course,
+    image: imageFiles[`./images/${courseImageNames[i]}`],
+  }));
+
 const en: Course[] = [
   {
-    title: "DevOps1111",
+    title: "DevOps12345",
     instructor: "Roman Savoskin",
     description:
       "An introduction to practices that connect software development with IT operations.",
-    image: "images/devops.png",
   },
   {
     title: "Web Development",
@@ -199,9 +223,9 @@ const kk: Course[] = [
 ];
 
 export const courseContent: Record<PortfolioLanguage, Course[]> = {
-  en,
-  ru,
-  kk,
+  en: withImages(en),
+  ru: withImages(ru),
+  kk: withImages(kk),
 };
 export const coursePageTitle: Record<PortfolioLanguage, string> = {
   en: "Courses",
