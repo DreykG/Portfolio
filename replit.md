@@ -1,6 +1,6 @@
-# [Project name]
+# Vladislav Lizko — Personal Portfolio
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A multilingual personal portfolio for presenting Vladislav's background, courses, projects, interests, goals, and contact information.
 
 ## Run & Operate
 
@@ -22,23 +22,33 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/personal-portfolio/src/App.tsx` — shared header, navigation, language selection, and page routing
+- `artifacts/personal-portfolio/src/pages/` — page components, localized content, page styles, and page-specific images
+- `artifacts/personal-portfolio/src/lib/portfolio-language.ts` — shared language type
+- `artifacts/personal-portfolio/src/index.css` — global layout, colors, typography, and responsive navigation
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Keep each page's component, localized content, CSS, and related images together under `src/pages/<page>/`.
+- Support English, Russian, and Kazakh through per-language content maps.
+- Keep the shared site frame and navigation in `App.tsx`; page-specific layout and behavior belong in each page module.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- Home, About, Education, Courses, Projects, Interests, Future Plans, and Contact pages
+- Course cards with instructor names, project detail cards, an illustrated interests section, and a connected goals timeline
+- Responsive layout with a compact mobile navigation menu
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Keep the portfolio available in English, Russian, and Kazakh.
+- Do not repeat “Information Systems · KBTU” in page content or add “Back to Home” links to pages; the program and university remain in the header.
+- Keep page-specific styles separate and readable, and keep navigation menus bounded in height.
+- Use the portfolio's deep navy background and cyan `#40d2e5` accents.
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- KBTU-DROP is a local-only project; show its status instead of presenting it as a public link.
 
 ## Pointers
 

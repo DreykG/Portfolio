@@ -13,11 +13,9 @@ const interestImages = {
 
 export default function InterestsPage({
   language,
-  role,
   sidebar,
 }: {
   language: InterestLanguage;
-  role: string;
   sidebar: ReactNode;
 }) {
   const content = interestContent[language];
@@ -25,7 +23,6 @@ export default function InterestsPage({
   return (
     <main className="page-layout interests-layout">
       <section className="interests-page" aria-labelledby="interests-heading" data-testid="page-interests">
-        <div className="eyebrow">{role}</div>
         <h1 className="interests-page__heading" id="interests-heading" data-testid="heading-interests">
           {content.heading}
         </h1>

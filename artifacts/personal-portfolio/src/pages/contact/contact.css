@@ -1,0 +1,20 @@
+.contact-page { min-width: 0; animation: rise-in .45s ease both; }
+.contact-page .placeholder-title { margin: 0 0 32px; }
+.contact-panel { max-width: 760px; padding: clamp(24px,4vw,42px); border: 1px solid rgba(190,222,232,.16); background: linear-gradient(145deg,rgba(25,32,56,.76),rgba(15,18,34,.68)); box-shadow: 0 25px 70px rgba(2,5,16,.2); }
+.contact-list { margin: 0; }
+.contact-row { display: grid; grid-template-columns: minmax(150px,.55fr) minmax(0,1.45fr); gap: 20px; padding: 18px 0; border-bottom: 1px solid rgba(190,222,232,.12); }
+.contact-row:first-child { padding-top: 0; }
+.contact-row:last-child { border-bottom: 0; }
+.contact-row dt { color: #e5eef1; font-size: 20px; font-weight: 700; }
+.contact-row dd { margin: 0; color: #bdcbd4; font-size: 20px; font-weight: 400; overflow-wrap: anywhere; }
+.contact-row a { color: inherit; text-decoration-color: rgba(64,210,229,.52); text-underline-offset: 5px; }
+.contact-row a:hover { color: #40d2e5; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.contact-social { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 18px; border: 1px solid #40d2e5; border-radius: 4px; color: #12242a; text-decoration: none; font-size: 13px; font-weight: 700; transition: transform .2s ease, filter .2s ease; }
+.contact-social:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.contact-whatsapp { background: #c7efcf; }
+.contact-telegram { background: #b9e5f4; }
+@media (max-width: 520px) {
+  .contact-row { grid-template-columns: 1fr; gap: 6px; padding: 14px 0; }
+  .contact-social { flex: 1 1 100%; }
+}

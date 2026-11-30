@@ -1,4 +1,6 @@
-export type InterestLanguage = 'en' | 'ru' | 'kk';
+import type { PortfolioLanguage } from '@/lib/portfolio-language';
+
+export type InterestLanguage = PortfolioLanguage;
 
 export type InterestContent = {
   heading: string;
