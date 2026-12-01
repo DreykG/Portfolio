@@ -35,6 +35,10 @@ export const content = {
     avatarAlt: "Vladislav at a café",
     aboutText:
       "I became interested in information technology at the age of 13, when I first decided to try my hand at programming and started taking specialized courses. Since then, IT has become one of the main areas of my development and continuous learning. I am a purposeful, inquisitive and open to new knowledge person. I like not only to study technology, but also to create something with my own hands, experiment and bring my own ideas to life. In addition to IT, I am interested in creativity: I like to draw, do 3D modeling and try myself in various creative directions. My hobbies also include playing the guitar and other activities that allow me to develop my imagination and find inspiration. I consider myself a kind, helpful and sociable person. I easily find a common language with others, appreciate mutual help and teamwork. I try to approach my tasks responsibly, I am not afraid of difficulties, and I always strive to finish what I started.",
+    educationHistory1:
+      "I graduated from Municipal State Institution “Secondary School No. 89.” Since my school years, I have been drawn to exact and natural sciences, especially mathematics. I actively took part in olympiads in mathematics, computer science, and chemistry, earning second and third places several times. In chemistry, I advanced to the district-level round.",
+    educationHistory2:
+      "In 11th grade, I focused on preparing for the UNT, choosing mathematics and computer science as my specialized subjects. At the same time, I worked hard to improve my English to meet KBTU’s requirements. I was admitted to the university and am studying there now.",
     educationText:
       "I study information systems at KBTU. The program includes databases, web development, DevOps, IT infrastructure and computer networks, 3D modeling, OOP, algorithms and data structures. I did a lot of work to get here: I studied a lot and prepared for the UNT day and night.",
     scoreLabel: "UNT score",
@@ -117,6 +121,10 @@ export const content = {
     avatarAlt: "Владислав в кафе",
     aboutText:
       "Я начал интересоваться информационными технологиями ещё в 13 лет, когда впервые решил попробовать себя в программировании и начал посещать специализированные курсы. С тех пор IT стало одним из главных направлений моего развития и постоянного обучения. Я целеустремлённый, любознательный и открытый к новым знаниям человек. Мне нравится не только изучать технологии, но и создавать что-то своими руками, экспериментировать и воплощать собственные идеи в жизнь. Помимо IT, я увлекаюсь творчеством: люблю рисовать, заниматься 3D-моделированием и пробовать себя в различных творческих направлениях. Среди моих хобби также игра на гитаре и другие занятия, которые позволяют развивать воображение и находить вдохновение. Считаю себя добрым, отзывчивым и коммуникабельным человеком. Легко нахожу общий язык с окружающими, ценю взаимопомощь и командную работу. Стараюсь ответственно подходить к поставленным задачам, не боюсь трудностей и всегда стремлюсь доводить начатое до конца.",
+    educationHistory1:
+      "Я окончил КГУ «ОШ № 89». Со школьных лет меня привлекали точные и естественные науки, особенно математика. Я активно участвовал в олимпиадах по математике, информатике и химии, где неоднократно занимал 2-е и 3-е места, а по химии смог выйти на районный этап.",
+    educationHistory2:
+      "В 11 классе я сосредоточился на подготовке к ЕНТ, выбрав профильными предметами математику и информатику. Параллельно я целенаправленно подтягивал английский язык, чтобы соответствовать требованиям КБТУ — и в итоге успешно поступил в университет, где сейчас и учусь.",
     educationText:
       "Я изучаю информационные системы в КБТУ. В программу входят базы данных, веб-разработка, DevOps, ИТ-инфраструктура и компьютерные сети, 3D-моделирование, ООП, алгоритмы и структуры данных. Я проделал большую работу, чтобы поступить сюда: много учился и готовился к ЕНТ днями и ночами.",
     scoreLabel: "Балл на ЕНТ",
@@ -200,6 +208,10 @@ export const content = {
     avatarAlt: "Владислав кафеде",
     aboutText:
       "Мен ақпараттық технологияға қызығушылық таныта бастадым, 13 жасымда, бағдарламалауда алғаш рет өзімді сынап көруді шешіп, мамандандырылған курстарға қатыса бастадым. Содан бері IT менің дамуымның және тұрақты оқуымның басты бағыттарының біріне айналды. Мен мақсатты, ізденімпаз және жаңа білімге ашық адаммын. Мен технологияны үйреніп қана қоймай, өз қолыммен бірдеңе жасап, тәжірибе жасап, өз идеяларымды жүзеге асырғанды ұнатамын. IT-ден басқа, мен шығармашылықпен айналысамын: сурет салуды, 3D модельдеуді және әртүрлі шығармашылық бағыттарда өзімді сынап көруді ұнатамын. Менің хоббиімнің арасында гитарада ойнау және қиялды дамытуға және шабыт табуға мүмкіндік беретін басқа да іс-шаралар бар. Мен өзімді мейірімді, жанашыр және коммуникативті адам деп санаймын. Мен басқалармен оңай тіл табамын, өзара көмек пен топтық жұмысты бағалаймын. Мен алға қойылған міндеттерге жауапкершілікпен қарауға тырысамын, қиындықтардан қорықпаймын және әрқашан бастағанымды соңына дейін жеткізуге тырысамын.",
+    educationHistory1:
+      "Мен КММ «№ 89 орта мектепті» бітірдім. Мектеп кезінен бастап нақты және жаратылыстану ғылымдарына, әсіресе математикаға қызықтым. Математика, информатика және химия пәндері бойынша олимпиадаларға белсенді қатысып, бірнеше рет екінші және үшінші орын алдым. Химиядан аудандық кезеңге өттім.",
+    educationHistory2:
+      "11-сыныпта ҰБТ-ға дайындалуға басымдық беріп, бейіндік пәндер ретінде математика мен информатиканы таңдадым. Сонымен қатар, ҚБТУ талаптарына сай болу үшін ағылшын тілімді жүйелі түрде жетілдірдім. Нәтижесінде қазір білім алып жатқан университетке оқуға түстім.",
     educationText:
       "Мен ҚБТУ-да Ақпараттық жүйелерді зерттеймін. Бағдарламаға мәліметтер базасы, веб-әзірлеу, DevOps, АТ инфрақұрылымы және компьютерлік желілер, 3D модельдеу, ОP, алгоритмдер және мәліметтер құрылымы кіреді. Мен мұнда келу үшін көп жұмыс жасадым: көп оқыдым және күндіз-түні ҰБТ-ға дайындалдым.",
     scoreLabel: "ҰБТ ұпайы",
