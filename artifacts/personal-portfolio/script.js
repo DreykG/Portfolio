@@ -196,7 +196,7 @@ function renderInterests(text) {
   const list = document.querySelector("#interests-list");
   if (!list) return;
   list.replaceChildren();
-  text.interestsList.forEach(([id, label, alt]) => {
+  text.interestsList.forEach(([id, label, alt, description]) => {
     const item = make("li", "interest-card");
     const ring = make("div", "interest-photo-ring");
     const image = make("img", "interest-photo");
@@ -204,7 +204,7 @@ function renderInterests(text) {
     image.alt = alt;
     image.loading = "lazy";
     ring.append(image);
-    item.append(ring, make("h2", "interest-label", label), make("p", "interest-description", text.interestBlurb));
+    item.append(ring, make("h2", "interest-label", label), make("p", "interest-description", description));
     list.append(item);
   });
 }
