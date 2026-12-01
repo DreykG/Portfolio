@@ -4,34 +4,43 @@ A multilingual personal portfolio for presenting Vladislav's background, courses
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- Install dependencies with `pnpm install --frozen-lockfile`.
+- Start the existing Replit workflows to run the imported project:
+  - `artifacts/personal-portfolio: web` — portfolio at `/`
+  - `artifacts/api-server: API Server` — API at `/api`; health check at `/api/healthz`
+  - `artifacts/mockup-sandbox: Component Preview Server` — optional design preview at `/__mockup`
+- The portfolio is a static HTML/CSS/JavaScript site. `index.html` is the home page; the other page files sit alongside it. The Vite workflow serves and builds these files.
 - `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
+- `pnpm --filter @workspace/personal-portfolio run typecheck` — check the portfolio JavaScript
+- `pnpm --filter @workspace/personal-portfolio run build` — build the static portfolio
+- `pnpm --filter @workspace/api-server run build` — build the API
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- No secrets or external services are required for the current static portfolio or health-check API. `DATABASE_URL` is required only when using the database package or database commands.
 
 ## Stack
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
+- pnpm workspaces, Node.js 24
+- Portfolio: HTML, CSS, vanilla JavaScript; Vite is used only to serve and build the static pages
 - API: Express 5
 - DB: PostgreSQL + Drizzle ORM
 - Validation: Zod (`zod/v4`), `drizzle-zod`
 - API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- API build: esbuild (ESM bundle)
 
 ## Where things live
 
-- `artifacts/personal-portfolio/src/App.tsx` — shared header, navigation, language selection, and page routing
-- `artifacts/personal-portfolio/src/pages/` — page components, localized content, page styles, and page-specific images
-- `artifacts/personal-portfolio/src/lib/portfolio-language.ts` — shared language type
-- `artifacts/personal-portfolio/src/index.css` — global layout, colors, typography, and responsive navigation
+- `artifacts/personal-portfolio/index.html` — portfolio home page
+- `artifacts/personal-portfolio/*.html` — pages linked from the main menu
+- `artifacts/personal-portfolio/styles.css` — shared appearance and responsive layouts
+- `artifacts/personal-portfolio/script.js` and `content.js` — language selection, menu behavior, and translated content
+- `artifacts/personal-portfolio/assets/` — portfolio photographs and illustrations
 
 ## Architecture decisions
 
-- Keep each page's component, localized content, CSS, and related images together under `src/pages/<page>/`.
-- Support English, Russian, and Kazakh through per-language content maps.
-- Keep the shared site frame and navigation in `App.tsx`; page-specific layout and behavior belong in each page module.
+- Keep the portfolio framework-free: author the pages in HTML, appearance in CSS, and interactions in plain JavaScript.
+- Support English, Russian, and Kazakh through the shared translation map in `content.js`.
+- Keep the shared header and navigation consistent across the individual HTML pages.
 
 ## Product
 

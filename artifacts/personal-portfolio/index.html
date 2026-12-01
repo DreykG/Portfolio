@@ -1,24 +1,38 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Personal Portfolio</title>
-    <meta name="description" content="Personal Portfolio — built on Replit. Update this description to reflect the app." />
-    <meta name="robots" content="index, follow" />
-    <meta property="og:title" content="Personal Portfolio" />
-    <meta property="og:description" content="Personal Portfolio — built on Replit. Update this description to reflect the app." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0b17" />
+    <meta name="description" content="Vladislav Lizko's multilingual portfolio: studies, projects, interests, and future plans." />
+    <meta property="og:title" content="Vladislav Lizko — Portfolio" />
+    <meta property="og:description" content="Vladislav Lizko's multilingual portfolio: studies, projects, interests, and future plans." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Personal Portfolio" />
-    <meta name="twitter:description" content="Personal Portfolio — built on Replit. Update this description to reflect the app." />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="twitter:title" content="Vladislav Lizko — Portfolio" />
+    <meta name="twitter:description" content="Vladislav Lizko's multilingual portfolio: studies, projects, interests, and future plans." />
+    <title>Vladislav Lizko — Portfolio</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/script.js"></script>
   </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body data-page="home">
+    <div class="portfolio-shell">
+      <div class="site-frame">
+        <header id="site-header"></header>
+        <main class="page-layout home-layout">
+          <section class="home-intro" aria-labelledby="home-title">
+            <h1 id="home-title" class="visually-hidden" data-i18n="name"></h1>
+            <img class="avatar-placeholder" src="/assets/avatar.jpg" data-i18n-alt="avatarAlt" alt="" />
+            <p class="hero-lead"><strong data-i18n="intro"></strong> <span data-i18n="intro2"></span></p>
+            <div class="hero-actions">
+              <a class="action-link action-primary" href="/projects.html"><span data-i18n="projectsCta"></span><span aria-hidden="true">↘</span></a>
+              <a class="action-link action-secondary" href="mailto:vladlzk25@gmail.com"><span data-i18n="contactCta"></span><span aria-hidden="true">↗</span></a>
+            </div>
+          </section>
+          <div id="navigation-mount"></div>
+        </main>
+      </div>
+    </div>
   </body>
 </html>
