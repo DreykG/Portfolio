@@ -5,6 +5,31 @@ const validLanguages = ["en", "ru", "kk"];
 const currentPage = document.body.dataset.page || "home";
 let closeActiveMenu = () => {};
 
+const portfolioShell = document.querySelector(".portfolio-shell");
+if (portfolioShell && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  let pointerX = window.innerWidth / 2;
+  let pointerY = window.innerHeight / 2;
+  let pointerFrame = 0;
+
+  window.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    if (pointerFrame) return;
+
+    pointerFrame = window.requestAnimationFrame(() => {
+      portfolioShell.style.setProperty("--pointer-x", `${pointerX}px`);
+      portfolioShell.style.setProperty("--pointer-y", `${pointerY}px`);
+      portfolioShell.classList.add("pointer-active");
+      pointerFrame = 0;
+    });
+  }, { passive: true });
+
+  document.addEventListener("pointerout", (event) => {
+    if (event.relatedTarget === null) portfolioShell.classList.remove("pointer-active");
+  });
+}
+
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closeActiveMenu();
 });
