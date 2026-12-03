@@ -339,11 +339,14 @@ button, a, select { -webkit-tap-highlight-color: transparent; }
 .contact-row:first-child { padding-top: 0; }
 .contact-row:last-child { border-bottom: 0; }
 .contact-row dt { color: #e5eef1; font-size: 20px; font-weight: 700; }
+.contact-label { display: flex; align-items: center; gap: 12px; }
+.contact-icon { width: 22px; height: 22px; flex: 0 0 22px; color: var(--accent); }
 .contact-row dd { overflow-wrap: anywhere; margin: 0; color: #bdcbd4; font-size: 20px; }
 .contact-row a { text-decoration-color: rgba(64,210,229,.52); text-underline-offset: 5px; }
 .contact-row a:hover { color: var(--accent); }
 .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .contact-social { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 10px; padding: 0 18px; border: 1px solid var(--accent); border-radius: 4px; color: #12242a; font-size: 13px; font-weight: 700; text-decoration: none; transition: transform .2s ease,filter .2s ease; }
+.contact-social .contact-icon { color: currentColor; }
 .contact-social:hover { transform: translateY(-2px); filter: brightness(1.08); }
 .contact-whatsapp { background: #c7efcf; }
 .contact-telegram { background: #b9e5f4; }
