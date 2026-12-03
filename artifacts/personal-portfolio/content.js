@@ -42,6 +42,7 @@ export const content = {
     educationText:
       "I study information systems at KBTU. The program includes databases, web development, DevOps, IT infrastructure and computer networks, 3D modeling, OOP, algorithms and data structures. I did a lot of work to get here: I studied a lot and prepared for the UNT day and night.",
     scoreLabel: "UNT score",
+    gpaLabel: "GPA score",
     courseIntro: "The subjects shaping my studies in Information Systems.",
     instructor: "Instructor",
     courseList: [
@@ -128,6 +129,7 @@ export const content = {
     educationText:
       "Я изучаю информационные системы в КБТУ. В программу входят базы данных, веб-разработка, DevOps, ИТ-инфраструктура и компьютерные сети, 3D-моделирование, ООП, алгоритмы и структуры данных. Я проделал большую работу, чтобы поступить сюда: много учился и готовился к ЕНТ днями и ночами.",
     scoreLabel: "Балл на ЕНТ",
+    gpaLabel: "Средний балл GPA",
     courseIntro: "Предметы, которые формируют моё обучение на направлении информационных систем.",
     instructor: "Преподаватель",
     courseList: [
@@ -215,6 +217,7 @@ export const content = {
     educationText:
       "Мен ҚБТУ-да Ақпараттық жүйелерді зерттеймін. Бағдарламаға мәліметтер базасы, веб-әзірлеу, DevOps, АТ инфрақұрылымы және компьютерлік желілер, 3D модельдеу, ОP, алгоритмдер және мәліметтер құрылымы кіреді. Мен мұнда келу үшін көп жұмыс жасадым: көп оқыдым және күндіз-түні ҰБТ-ға дайындалдым.",
     scoreLabel: "ҰБТ ұпайы",
+    gpaLabel: "GPA көрсеткіші",
     courseIntro: "Ақпараттық жүйелер бағытындағы оқуымды қалыптастыратын пәндер.",
     instructor: "Оқытушы",
     courseList: [
